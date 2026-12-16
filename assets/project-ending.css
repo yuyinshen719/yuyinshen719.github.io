@@ -1,0 +1,16 @@
+
+/* Shared closing navigation across all portfolio projects. */
+.project-ending-ready .casebody>.section:last-child,.project-ending-ready #compact.gallery-section{border-bottom:0}
+.project-ending-ready .project-end{border-top:1px solid #2b3830;padding:44px 0 48px;margin:0}
+.project-end .eyebrow{font-size:12px;font-weight:750;letter-spacing:.16em;text-transform:uppercase;color:#b7f58b;margin:0 0 18px;display:block}
+.project-end-links{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.project-end .project-end-link{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:15px;line-height:1.45;font-weight:650;padding:12px 20px;min-height:44px;border:1px solid #6c8a65;border-radius:99px;color:#b7f58b;text-decoration:none;transition:background .2s,color .2s}
+.project-end .project-end-link:hover{background:#b7f58b;color:#101413}
+.project-end .project-end-link:focus-visible,.project-footer a:focus-visible{outline:2px solid #b7f58b;outline-offset:3px}
+.project-ending-ready .project-footer{border:0;padding:0;margin:0}
+.project-footer .project-footer-inner{padding-block:40px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:#a4b1a7;font-size:14px;font-weight:400}
+.project-footer .project-footer-inner a{color:#a4b1a7;text-decoration:none}
+.project-footer .project-footer-inner a:hover{color:#b7f58b}
+@media(min-width:1250px){.reader-ready .project-footer .wrap{width:min(1130px,100%);max-width:1130px;margin-inline:auto}.reader-ready.reader-open .project-footer .wrap{width:min(1130px,calc(100% - 278px));margin-left:calc(260px + max(0px,(100% - 260px - 1130px)/2));margin-right:auto}}
+@media(max-width:1249px){.project-footer .project-footer-inner{padding-bottom:90px}}
+@media(max-width:600px){.project-ending-ready .project-end{padding:32px 0}.project-end .project-end-link{padding:10px 16px}.project-footer .project-footer-inner{padding-top:24px;gap:10px}}

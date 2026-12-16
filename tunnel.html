@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta content="width=device-width,initial-scale=1" name="viewport"><title>Cloudflare Tunnels | Blair Shen</title><link href="assets/favicon-32x32.png" rel="icon" type="image/png"><link href="assets/apple-touch-icon.png" rel="apple-touch-icon"><link href="assets/site.css" rel="stylesheet"><style>.read-progress{position:fixed;top:0;left:0;height:3px;background:#b7f58b;width:0;z-index:50;pointer-events:none}</style><link rel="stylesheet" href="assets/tunnel-reader.css"><link rel="stylesheet" href="assets/project-ending.css"></head><body class="tunnel-case project-ending-ready"><div aria-hidden="true" class="read-progress"></div><a class="skip" href="#main">Skip to content</a><header class="sitehead"><nav class="wrap nav"><a class="brand" href="index.html">blair<span class="accent">.</span></a><div class="navlinks"><a aria-current="page" href="index.html#work">Work</a><a href="about.html">About</a><a href="resume.html">Resume</a><a href="https://www.linkedin.com/in/yu-yin-shen/" rel="noopener" target="_blank">Contact ↗</a></div></nav></header><main class="wrap" id="main"><div class="caseintro" id="overview"><div class="eyebrow">Cloudflare / Enterprise networking / Zero to one</div><h1>Make tunnels visible.<br><span class="accent">Make setup approachable.</span></h1><p>I designed a complementary dashboard for the existing cloudflared CLI, turning complex tunnel management into an approachable visual experience.</p><div class="metrics"><div class="metric"><strong>5×</strong><span>Task efficiency</span></div><div class="metric"><strong>7 steps</strong><span>Guided setup</span></div><div class="metric"><strong>&lt;3 min</strong><span>Setup wizard</span></div></div><div class="casehero"><img alt="Cloudflare Tunnels dashboard and onboarding on a laptop" src="assets/cloudflare-studio.webp"></div><div class="toc tunnel-fallback-toc"><a href="#summary">Summary</a><a href="#problem">Context</a><a href="#scope">Process</a><a href="#design">Design</a><a href="#results">Impact</a></div></div><div class="casebody"><section class="section restored-tunnel" id="summary">
+<div class="quick-summary card">
+<h3>Bite-size Summary</h3>
+<p>Design a complementary dashboard interface for the existing tunnel command line interface.
+
+                        <br><br>I distilled complex tunnel technologies and transformed the tunnel creation steps into a simple and elegant interface; designed and delivered the 0 to 1 tunnel GUI experience.</p>
+</div>
+<div class="contribution card">
+<h3>Result</h3>
+<p>"I absolutely love it! It’s so easy to see all the important info in one place!" <br>
+                    "This is amazing"</p>
+<div class="stat-result">
+<div class="label">Task efficiency</div>
+<div class="stat-increase">
+								5x of task efficiency
+							</div>
+</div>
+</div>
+<figure class="evidence"><img alt="Original Cloudflare case study hero" loading="lazy" src="assets/Tunnel_Hero.png"><figcaption>Original project hero</figcaption></figure></section><section class="section restored-tunnel" id="problem">
+<div class="problem-space section-break">
+<h2>A 15 second commercial on Tunnels </h2>
+<p>Cloudflare Tunnel is a private connection between your web server and Cloudflare.  You can think of CloudflareTunnel as a virtual P.O. box. It lets someone send you packets without knowing your real address. In other words, it’s a private link. Only Cloudflare can see the server and communicate with it, and for the rest of the internet, it’s unroutable, as if the server is not even there.
+                        <br><br>With Tunnel, your origin server no longer needs to allow any incoming traffic. In fact, it doesn’t even need a publicly reachable IP address. This is significant because that means that no one can simply bypass Cloudflare to reach your resource either.</p>
+</div>
+<div class="solutions section-break">
+<h2 id="pain-points">User pain points</h2>
+<h3>Admins have no complementary dashboard UI to understand key tunnel metrics.</h3>
+<p>Instead, users have to use the cloudflared command line interface tool to obtain any diagnostic or telemetry on their tunnels.</p>
+<p>
+                        - "I manage too many tunnels to do this through the cfd CLI tool" <br>
+                        - "How can I get a high-level view of all my tunnels at once?" <br>
+                        - "How can I see how many Tunnels I have active?" <br>
+                        - "How can I tell if one of my Tunnels is down?" <br>
+</p>
+<p>As you can see, for users who have several tunnels, checking on their tunnel connections from a command line interface simply became impossible.</p>
+<div class="project_photowrap">
+<div><figure class="evidence"><img alt="Tunnel CLI" loading="lazy" src="assets/Tunnel_CLI@2x.png"><figcaption>Original CLI workflow and diagnostic context.</figcaption></figure></div>
+</div>
+</div>
+<p>Cloudflare Tunnel provides a private connection between an origin server and Cloudflare. Administrators previously relied on the CLI for diagnostic and telemetry information. As tunnel counts grew, getting a high-level view of active or failing connections became increasingly difficult.</p></section><section class="section restored-tunnel" id="scope">
+<section class="research">
+<h2>Requirements &amp; limitations gathering</h2>
+<div class="step-block section-break">
+<h3>
+							Understand the problem with a mindful eye for tech limitation and scope
+						</h3>
+<p>
+							I worked with my PM to gather requirements from the engineering team, and made sure they were reflected in the design. 
+						</p>
+<h2 id="vision">Co-working hour with PM to shape the project vision</h2>
+<p>The project timeline was tight and I was told the design needed to be  done in 2 weeks. After many discussions on PRD, I hosted a quick working hour with the PM to make sure the mvp features are prioritized. </p>
+<div class="project_photowrap">
+<figure class="evidence"><img alt="Tunnel version 1" loading="lazy" src="assets/Tunnel_v1@2x.png"><figcaption>Early dashboard exploration.</figcaption></figure>
+</div>
+</div>
+</section>
+<h2 id="feedback">Internal feedback from SEs &amp; SMEs</h2>
+<div class="step-block section-break">
+<div class="project_photowrap">
+<figure class="evidence"><img alt="Tunnel internal feedback" loading="lazy" src="assets/Tunnel_SE@2x.png"><figcaption>Tunnel internal feedback</figcaption></figure>
+<ul>
+<li>To increase auditability and debugging capability, we should inform users of their tunnel birth date, and how to troubleshoot when their daemon is outdated.</li>
+<li>We should allow users to get started without CLI.</li>
+<li>We need to provide a way to show multiple connectors for power users, without sacrificing tunnel status visibility.</li>
+</ul>
+</div>
+</div>
+<h2 id="iterations">Quick iterations to confirm tech constraints, project scope, and user needs</h2>
+<div class="step-block section-break">
+<div class="project_photowrap">
+<div><figure class="evidence"><img alt="Iterations" loading="lazy" src="assets/Tunnel_Iteration@2x.png"><figcaption>Iterations informed by technical constraints and stakeholder feedback.</figcaption></figure></div>
+<ul>
+<li>This UI won’t show the disconnected connectors</li>
+<li>Users need to see last 4 digits of the tunnel ID</li>
+<li>Expired cloudflared daemon warning should be front and center</li>
+<li>The tunnel status is great but the dream scenario is having high level tunnel status on the page</li>
+</ul>
+</div>
+</div>
+<div class="step-block section-break">
+<h2>So, what if a customer doesn’t have a tunnel?</h2>
+<div class="project_photowrap">
+<p>Initially we tried to build to solve this very straightforward yet pressing issue - let customers observe their tunnel health status. And this tunnel page will live on Teams dash as a tab. So, what if a customer doesn’t have a tunnel? Are they able to see this page? What do we show those customers when they land on this tunnel page for the first time? Do we simply send them away to read several pages of dev doc to learn how to create a tunnel, or do we help them to create a tunnel in dash?</p>
+<p>We strive to make network security products ridiculously easy. Non-tech savvy people should be able to use our product as well. Therefore, I put in a lot extra effort to make sure the first time flow is easy and tech-feasible.</p>
+<div><figure class="evidence"><img alt="Tunnel onboarding" loading="lazy" src="assets/Tunnel_Onboarding@2x.png"><figcaption>First-time onboarding exploration.</figcaption></figure></div>
+</div>
+</div>
+<section class="test" id="design">
+<h2>Design Highlights</h2>
+<div class="step-block section-break">
+<h2>Tunnel status observability is our bread and butter</h2>
+<div class="project_photowrap">
+<div><figure class="evidence"><img alt="Highlight 1" loading="lazy" src="assets/Tunnel_Highlight1@2x.png"><figcaption>Tunnel status observability.</figcaption></figure></div>
+</div>
+</div>
+<div class="step-block section-break">
+<h2>Scalable UI pattern within constraints </h2>
+<p>Since we have a majority of users with only a few connectors and a few power users who potentially have many connectors, allowing to show all connectors on another page provides the flexibility for both types of users.
+
+                        <br><br>We also made sure the daemon expiration is front and center.</p>
+<div class="project_photowrap">
+<div><figure class="evidence"><img alt="Highlight 2" loading="lazy" src="assets/Tunnel_Highlight2@2x.png"><figcaption>Connector details and daemon warnings.</figcaption></figure></div>
+</div>
+</div>
+<div class="step-block section-break">
+<h2>Transformed complex tunnel creation process into easy-to-follow onboarding steps</h2>
+<p>Simplified 1123 words of tutorial into a 7-step, sub 3-minute wizard. 
+                            Increased task efficiency 5x.
+                        </p>
+<div class="project_photowrap">
+<div><figure class="evidence"><img alt="Highlight 3" loading="lazy" src="assets/Tunnel_Highlight3@2x.png"><figcaption>From documentation to a guided setup flow.</figcaption></figure></div>
+</div>
+</div>
+<p>I made status visibility central to the dashboard and surfaced outdated daemon warnings. A separate connector view supports power users without crowding the primary overview.</p><p>I proposed a dashboard-based onboarding experience for customers who had not created a tunnel, translating a 1,123-word tutorial into a seven-step wizard.</p></section>
+<p>With a two-week design timeline, I partnered with my PM to gather engineering requirements and hosted a working session to prioritize the MVP. I incorporated feedback from solutions engineers and subject matter experts on auditability, outdated daemons and connector visibility.</p></section><section class="section restored-tunnel" id="results">
+<h2>Impact</h2>
+<h3>"I absolutely love it! It’s so easy to see all the important info in one place!"</h3>
+<p>The new design increased task efficiency 5x and simplified 1123 words of tutorial into a 7-step, sub 3-minute wizard.</p>
+<div class="stat-bar">
+<div class="stat-result">
+<div class="label">Task efficiency</div>
+<div class="stat-increase">
+							5x
+						</div>
+</div>
+<div class="stat-result">
+<div class="label">Tutorial word count</div>
+<div class="stat-decrease">
+							80%
+						</div>
+</div>
+</div>
+<div class="project_photowrap">
+<div><figure class="evidence"><img alt="Impact" loading="lazy" src="assets/Tunnel_Impact@2x.png"><figcaption>Original project impact summary.</figcaption></figure></div>
+</div>
+<p>“I absolutely love it! It’s so easy to see all the important info in one place!”</p><p><small>Results and feedback are reported in my original 2021 case study; the underlying measurement method is not documented here.</small></p></section></div><section class="project-end" aria-label="More selected work"><p class="eyebrow">More selected work</p><div class="project-end-links"><a class="project-end-link" href="index.html#work">← Back to portfolio</a><a class="project-end-link" href="passwordless.html">Passwordless Windows Logon →</a></div></section></main><footer class="project-footer"><div class="wrap project-footer-inner"><span>© 2026 Blair Shen · Senior Product Designer</span><a href="#main">Back to top ↑</a></div></footer><dialog id="photo-view"><button type="button">Close ×</button><img alt=""></dialog><script>(()=>{const d=document.querySelector('#photo-view');document.querySelectorAll('.evidence img').forEach(i=>{const b=document.createElement('button');b.type='button';b.style.cssText='display:block;width:100%;border:0;padding:0;background:none;cursor:zoom-in';i.before(b);b.append(i);b.addEventListener('click',()=>{d.querySelector('img').src=i.src;d.querySelector('img').alt=i.alt;d.showModal()})});d.querySelector('button').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d)d.close()})})();</script><script>(()=>{const progress=document.querySelector('.read-progress');function updateProgress(){const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?Math.min(100,Math.max(0,scrollY/max*100)):0)+'%'}addEventListener('scroll',updateProgress,{passive:true});addEventListener('resize',updateProgress);addEventListener('load',updateProgress);if('ResizeObserver' in window)new ResizeObserver(updateProgress).observe(document.body);updateProgress()})();</script><button aria-controls="reader-menu" aria-expanded="false" class="reader-toggle" id="reader-toggle" type="button">☰ <span>Contents</span></button><aside aria-label="Case study contents" class="reader-menu" id="reader-menu"><div class="reader-top"><strong>In this case study</strong><button aria-label="Close contents" id="reader-close">×</button></div><nav aria-label="Jump to section" class="reader-links"><div class="reader-group"><div class="reader-row"><a data-section="overview" href="#overview">Overview</a></div></div><div class="reader-group"><div class="reader-row"><a data-section="summary" href="#summary">01 · Project summary</a></div></div><div class="reader-group"><div class="reader-row"><a data-section="problem" href="#problem">02 · Context</a></div></div><div class="reader-group"><div class="reader-row"><a data-section="pain-points" href="#pain-points">03 · User pain points</a></div></div><div class="reader-group"><div class="reader-row"><a data-section="scope" href="#scope">04 · Requirements</a></div></div><div class="reader-group"><div class="reader-row"><a data-section="vision" href="#vision">05 · Project vision</a></div></div><div class="reader-group"><div class="reader-row"><a data-section="feedback" href="#feedback">06 · Internal feedback</a></div></div><div class="reader-group"><div class="reader-row"><a data-section="iterations" href="#iterations">07 · Design iterations</a></div></div><div class="reader-group"><div class="reader-row"><a data-section="design" href="#design">08 · Design highlights</a></div></div><div class="reader-group"><div class="reader-row"><a data-section="results" href="#results">09 · Impact</a></div></div></nav></aside><script src="assets/mobile/reader.js"></script></body></html>

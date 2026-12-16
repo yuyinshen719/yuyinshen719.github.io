@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta content="width=device-width,initial-scale=1" name="viewport">
+<title>About | Blair Shen</title><link href="assets/favicon-32x32.png" rel="icon" type="image/png">
+<link href="assets/apple-touch-icon.png" rel="apple-touch-icon">
+<link href="assets/site.css" rel="stylesheet">
+<style>
+.about-shell{display:grid;gap:0}
+.focus-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:start;margin-top:28px}
+.focus-card,.community-card,.thumb-card,.placeholder-card{background:linear-gradient(145deg,#18241d,#121813);border:1px solid #334238;border-radius:22px;box-shadow:inset 0 0 0 1px rgba(183,245,139,.05)}
+.focus-card{padding:28px}
+.focus-card h3,.community-card h3{font-size:22px;margin-bottom:14px}
+.focus-list{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.placeholder-copy{font-size:18px;max-width:62ch}
+.placeholder-copy p{margin-bottom:1em}
+.community-layout{display:grid;grid-template-columns:1fr 1.15fr;gap:24px;align-items:start;margin-top:28px}
+.community-card{padding:28px}
+.placeholder-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.placeholder-card{padding:0;overflow:hidden;min-height:150px;position:relative;background:linear-gradient(135deg,#1a261e,#182019 55%,#0f1511)}
+.placeholder-card:before{content:"";position:absolute;inset:14px;border:1px dashed rgba(183,245,139,.26);border-radius:16px}
+.placeholder-card span{position:absolute;left:22px;bottom:18px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#95a69a}
+.yt-stack{display:grid;gap:18px}
+.yt-button-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:18px}
+.thumbs-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.thumb-card{overflow:hidden;transition:transform .2s ease,border-color .2s ease}
+.thumb-card:hover{transform:translateY(-2px);border-color:#6e976b}
+.thumb-card img{aspect-ratio:16/9;width:100%;object-fit:cover;background:#0e1310}
+.thumb-copy{padding:14px 14px 16px}
+.thumb-copy strong{display:block;font-size:14px;color:#eff5ed;line-height:1.35}
+.thumb-copy span{display:block;font-size:12px;color:#93a497;margin-top:6px}
+.about-note{font-size:13px;color:#8e9d92;margin-top:8px}
+@media(max-width:960px){.thumbs-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.community-layout,.focus-grid{grid-template-columns:1fr}}
+@media(max-width:720px){.thumbs-grid{grid-template-columns:1fr 1fr}.placeholder-gallery{grid-template-columns:1fr 1fr}}
+@media(max-width:460px){.thumbs-grid,.placeholder-gallery{grid-template-columns:1fr}}
+</style><style>
+.community-layout{display:flex;flex-direction:column;align-items:stretch;gap:28px;margin-top:24px}.community-card{width:100%;padding:24px 28px}.community-card p{max-width:none}.thumbs-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;width:100%}.thumb-card{position:relative;display:block;border-radius:12px;aspect-ratio:16/9;min-width:0}.thumb-card img{width:100%;height:100%;object-fit:cover}.video-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#101413cf;color:#fff;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font-size:14px;padding-left:2px}.thumb-card:hover .video-play{background:#b7f58b;color:#101413}.gallery-header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px}.gallery-header h3{font-size:21px;margin:0}.gallery-controls{display:flex;gap:8px}.gallery-controls button{width:42px;height:42px;border:1px solid #52694d;border-radius:50%;background:#18241d;color:#b7f58b;cursor:pointer}.gallery-controls button:disabled{opacity:.35;cursor:default}.placeholder-gallery{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0;padding-bottom:12px;scrollbar-color:#52694d #101413}.placeholder-gallery .placeholder-card{flex:0 0 calc((100% - 32px)/3);aspect-ratio:16/10;min-height:0;scroll-snap-align:start}.placeholder-gallery .placeholder-card span{font-size:11px}@media(max-width:800px){.thumbs-grid{grid-template-columns:repeat(5,minmax(180px,1fr));overflow-x:auto;padding-bottom:10px;scroll-snap-type:x mandatory}.thumb-card{scroll-snap-align:start}.placeholder-gallery .placeholder-card{flex-basis:calc((100% - 16px)/2)}}@media(max-width:480px){.placeholder-gallery .placeholder-card{flex-basis:85%}.community-card{padding:20px}}
+</style><style>
+.community-intro{max-width:78ch;margin:18px 0 24px}</style><style>.about-hero .about-portrait{width:100%;max-width:540px;padding:12px}.about-hero .about-portrait img{width:100%;max-width:none;height:auto;aspect-ratio:3/2;object-fit:contain;object-position:center;border-radius:14px}</style><style>
+.about-hero .about-grid{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:stretch;margin-top:0}
+.about-hero .about-copy{max-width:none;min-width:0}
+.about-hero .about-copy h1{margin:0 0 28px;line-height:1.03}
+.about-hero .about-portrait{position:relative;align-self:stretch;justify-self:stretch;width:100%;max-width:none;min-width:0;margin:0;padding:0;background:none;border:0;box-shadow:none;border-radius:18px;overflow:hidden}
+.about-hero .about-portrait img{display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none;aspect-ratio:auto;object-fit:cover;object-position:53% 50%;border:0;border-radius:0}
+@media(max-width:900px){.about-hero .about-grid{grid-template-columns:minmax(0,1fr);gap:28px}.about-hero .about-portrait img{position:static;height:auto;aspect-ratio:auto;object-fit:contain}}
+</style></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="sitehead"><nav class="wrap nav"><a class="brand" href="index.html">blair<span class="accent">.</span></a><div class="navlinks"><a href="index.html#work">Work</a><a aria-current="page" href="about.html">About</a><a href="resume.html">Resume</a><a href="https://www.linkedin.com/in/yu-yin-shen/" rel="noopener" target="_blank">Contact ↗</a></div></nav></header>
+<main class="wrap about-shell" id="main">
+<section class="about-hero">
+<div class="about-grid">
+<div class="about-copy placeholder-copy">
+<div class="eyebrow">About / Blair Shen</div>
+<h1>Hi, I’m Blair.</h1>
+<p>I’m a senior product designer working at the intersection of enterprise security, identity, and AI. I enjoy untangling complex systems and making them understandable, accessible, and useful to the people who rely on them.</p>
+<p>My path has taken me from designing network security tools at Cloudflare to award-winning mobile authentication and enterprise policy design at Cisco Duo. Today, I’m designing how Teleport’s infrastructure identity technology integrates into Cisco Cloud Control. My background in the liberal arts and sociology means my design always starts with humanity: understanding people, their lived experiences, and the systems that shape them.</p>
+<div class="keyword-line"><span>Enterprise security</span><span>Infrastructure identity</span><span>Product strategy</span><span>Mobile UX</span><span>AI innovation</span><span>Systems thinking</span></div>
+</div>
+<div class="about-portrait"><img alt="Blair Shen performing under blue and purple stage lighting" src="assets/blair-about-portrait.webp"></div>
+</div>
+</section>
+<section class="section tight">
+<div class="eyebrow">Focus</div>
+<div class="focus-grid">
+<div class="focus-card">
+<h3>What I design</h3>
+<p>I focus on complex enterprise workflows, from infrastructure identity and privileged access to cross-platform mobile security. I’m especially interested in making technically demanding products easier to learn and use.</p>
+<div class="keyword-line"><span>Privileged access</span><span>Authentication UX</span><span>Cross-platform design</span><span>Accessibility</span><span>Research synthesis</span><span>Platform integration</span></div>
+</div>
+<div class="focus-card">
+<h3>How I work</h3>
+<p>I connect research to product strategy, use rapid prototyping to explore possibilities, and partner closely with product and engineering to turn technical constraints into scalable, accessible experiences. I care about design foundations that teams can build on long after the initial handoff.</p>
+</div>
+</div>
+</section>
+<section class="section"><div class="eyebrow">Community / UX education</div><h2>Giving back to the design community.</h2><p class="community-intro">I was part of the team of designers behind Unblock, a collaborative YouTube initiative created to make UX knowledge and career guidance more accessible to aspiring designers. Although the channel no longer publishes new content, our videos remain available as educational resources for the design community.</p><div class="thumbs-grid">
+<a aria-label="Watch Unblock video 1 on YouTube (opens in a new tab)" class="thumb-card" href="https://www.youtube.com/watch?v=gs7IIY39uls&amp;list=PLWUkawIrAZBiT31wHWLP23qQ8l2l7slzz&amp;index=12&amp;pp=iAQB0gcJCeAIAYcqIYzv" rel="noopener" target="_blank"><img alt="Unblock YouTube video 1" loading="lazy" src="https://img.youtube.com/vi/gs7IIY39uls/hqdefault.jpg"><span aria-hidden="true" class="video-play">▶</span></a>
+<a aria-label="Watch Unblock video 2 on YouTube (opens in a new tab)" class="thumb-card" href="https://www.youtube.com/watch?v=zQwar4Z-VKk&amp;list=PLWUkawIrAZBiT31wHWLP23qQ8l2l7slzz&amp;index=9&amp;pp=iAQB" rel="noopener" target="_blank"><img alt="Unblock YouTube video 2" loading="lazy" src="https://img.youtube.com/vi/zQwar4Z-VKk/hqdefault.jpg"><span aria-hidden="true" class="video-play">▶</span></a>
+<a aria-label="Watch Unblock video 3 on YouTube (opens in a new tab)" class="thumb-card" href="https://www.youtube.com/watch?v=UPQWlOAQb6s&amp;list=PLWUkawIrAZBiT31wHWLP23qQ8l2l7slzz&amp;index=4&amp;pp=iAQB" rel="noopener" target="_blank"><img alt="Unblock YouTube video 3" loading="lazy" src="https://img.youtube.com/vi/UPQWlOAQb6s/hqdefault.jpg"><span aria-hidden="true" class="video-play">▶</span></a>
+<a aria-label="Watch Unblock video 4 on YouTube (opens in a new tab)" class="thumb-card" href="https://www.youtube.com/watch?v=jiwdIt5oHsU&amp;list=PLWUkawIrAZBiT31wHWLP23qQ8l2l7slzz&amp;index=3&amp;pp=iAQB" rel="noopener" target="_blank"><img alt="Unblock YouTube video 4" loading="lazy" src="https://img.youtube.com/vi/jiwdIt5oHsU/hqdefault.jpg"><span aria-hidden="true" class="video-play">▶</span></a>
+<a aria-label="Watch Unblock video 5 on YouTube (opens in a new tab)" class="thumb-card" href="https://www.youtube.com/watch?v=tsvSbvTv0GM&amp;list=PLWUkawIrAZBiT31wHWLP23qQ8l2l7slzz&amp;index=2&amp;pp=iAQB" rel="noopener" target="_blank"><img alt="Unblock YouTube video 5" loading="lazy" src="https://img.youtube.com/vi/tsvSbvTv0GM/hqdefault.jpg"><span aria-hidden="true" class="video-play">▶</span></a>
+</div></section>
+<section class="section original-about">
+<h2>Interested?</h2>
+<p>I’m always interested in conversations about design, security, emerging technologies, and the unexpected things we can learn from one another.</p>
+<a class="cta" href="resume.html">View resume →</a>
+</section>
+</main>
+<footer class="wrap footer"><span>© 2026 Blair Shen · Senior Product Designer</span><a href="index.html#work">Selected work ↑</a></footer>
+</body></html>
