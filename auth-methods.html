@@ -17,26 +17,24 @@
     #viewer strong { margin-right:auto; font-size:15px; }
     #pane { overflow:auto; overscroll-behavior:contain; max-height:74dvh; background:#202922; }
     #pane img { width:100%; height:auto; max-width:none; max-height:74dvh; }
+    #viewer.auth-detail header {flex-wrap:wrap}
+    #viewer.auth-detail #pane:not(.full) img {display:block;width:auto;max-width:100%;margin:auto}
+    #viewer.auth-detail #pane.full img {display:block;margin:auto}
     #pane.full img { width:var(--natural); max-height:none; }
     body:has(dialog[open]) { overflow:hidden; }
 
     .story {padding:clamp(42px,6vw,92px) 0 64px;container-type:inline-size}
     .story p {color:#d0d9d1;line-height:1.9;max-width:43em}
     .story .eyebrow, .story strong, summary {color:#b7f58b}
-    h1 {font-size:clamp(35px,4.4cqw,54px);line-height:1.26;letter-spacing:-.04em}
     h2 {font-size:clamp(27px,3.5cqw,41px);line-height:1.35;text-wrap:balance;margin-bottom:24px}
     h3 {font-size:22px;line-height:1.45;margin-top:28px}
-    .hero,.split {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%}
-    .hero p:last-child {margin:22px 0 0;font-size:18px}
-    .hero figure,.split figure {margin:0}
-    .hero figure button {aspect-ratio:1.4}
-    .hero figure img {width:250%;max-width:none;transform:translate(-20%,-30%)}
+    .split {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%}
+    .split figure {margin:0}
     figure {margin:30px 0 16px}
     figure button {border:1px solid #405346;display:block;width:100%;padding:0;border-radius:14px;overflow:hidden;background:#202822;cursor:zoom-in}
     figure img {width:100%;height:auto}
     figcaption {font-size:14px;color:#b8c4bb;display:flex;justify-content:space-between;gap:10px;padding-top:10px}
     figcaption span {color:#b7f58b;white-space:nowrap}
-    .facts {display:grid;grid-template-columns:1.1fr .95fr 1.2fr;gap:24px;margin:44px 0 0;padding:24px 0;border-top:1px solid #3d5042}
     dt {color:#b7f58b;font-size:14px;font-weight:650}
     dd {margin:6px 0 0;color:#edf2ea}
     article {max-width:890px;margin:auto}
@@ -73,7 +71,7 @@
     #viewer {border:1px solid #405346;border-radius:16px;background:#131b16;color:#fff}
     #viewer::backdrop {background:#050905df}
     #viewer button {border:1px solid #405346;border-radius:20px;cursor:pointer;padding:6px 12px;background:#202922;color:#fff}
-    @container(max-width:780px){.hero,.split,.facts {grid-template-columns:1fr;gap:20px}.facts {gap:14px;margin-top:28px}.facts dd {margin-top:0}.hero p:last-child {font-size:17px}.hero figure {max-width:540px}}
+    @container(max-width:780px){.split {grid-template-columns:1fr;gap:20px}}
     @media(max-width:600px){.story .evidence div{grid-template-columns:1fr;gap:4px}.switch button{padding:8px 11px;font-size:14px}#viewer strong{font-size:13px}#viewer button{font-size:13px;padding:5px 8px}.story .eyebrow{letter-spacing:.08em}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
     .jump {display:flex;flex-wrap:wrap;gap:12px 32px;border-top:1px solid #3d5042;padding:20px 0;color:#b7f58b;font-weight:600}
@@ -97,35 +95,33 @@
     @media(max-width:600px){.voices button{grid-template-columns:70px 1fr;padding:13px 2px;font-size:16px}.jump{font-size:14px;gap:12px}.screen{width:99%;padding:14px 3px 4px}.screen video{min-height:155px}.metrics{font-size:15px}}
       .story p {line-height:1.68;max-width:70ch}
     .story h1,.story h2,.story h3 {text-wrap:balance}
-    .story h1 {line-height:1.12}
     .story .eyebrow {letter-spacing:.08em}
-    .story .facts dd {line-height:1.5}
-    .story .hero>div,.story .split>div {min-width:0}
+    .story .split>div {min-width:0}
     @container(max-width:480px){.metrics{gap:14px}.story .switch {display:grid;grid-template-columns:1fr 1fr}.switch button {padding:9px 6px}}
   </style>
 </head>
-<body class="tunnel-case project-ending-ready"><div aria-hidden="true" class="read-progress"></div><a class="skip" href="#main">Skip to content</a><header class="sitehead"><nav class="wrap nav"><a class="brand" href="index.html">blair<span class="accent">.</span></a><div class="navlinks"><a aria-current="page" href="index.html#work">Work</a><a href="about.html">About</a><a href="resume.html">Resume</a><a href="https://www.linkedin.com/in/yu-yin-shen/" rel="noopener" target="_blank">Contact ↗</a></div></nav></header><main class="wrap story" id="main">
-    <div class="hero">
-      <div>
-        <p class="eyebrow">Cisco Duo / Auth Method Redesign</p>
-        <h1>More ways to sign in.<br><span class="accent">Which ones work?</span></h1>
-        <p>Every time Duo introduced a stronger authentication method, we added another checkbox. My design lead wanted to make the growing list easier to scan. When we invited product managers from other teams to share customer pain points, a different concern surfaced.</p>
-        <p>Admins could check a box and still leave important sign-ins unprotected. I brought both teams’ goals together by designing a way for admins to see which sign-ins a method would protect as they chose it.</p>
-      </div>
-<figure class=""><button type="button" data-title="RADIUS · Selected but incompatible" aria-label="Enlarge RADIUS · Selected but incompatible" aria-haspopup="dialog"><img fetchpriority="high" src="assets/auth-q3-tags.png" width="1728" height="990" alt="An Incompatible label and tooltip explain the conflict. A banner suggests alternatives."></button>
+<body class="tunnel-case project-ending-ready auth-case"><div aria-hidden="true" class="read-progress"></div><a class="skip" href="#main">Skip to content</a><header class="sitehead"><nav class="wrap nav"><a class="brand" href="index.html">blair<span class="accent">.</span></a><div class="navlinks"><a aria-current="page" href="index.html#work">Work</a><a href="about.html">About</a><a href="resume.html">Resume</a><a href="https://www.linkedin.com/in/yu-yin-shen/" rel="noopener" target="_blank">Contact ↗</a></div></nav></header><main class="wrap story" id="main">
+    <div class="duo-opening">
+      <p class="eyebrow">Cisco Duo / Auth Method Redesign / 2025–2026</p>
+      <h1>More ways to sign in.<br><mark class="punchline">Which ones work?</mark></h1>
+      <p class="lead">I designed a way for admins to see which sign-ins a policy would protect. Through prototypes and two rounds of research, I helped the team build a three-phase roadmap.</p>
+      <figure class="auth-preview"><button type="button" data-title="RADIUS · Selected but incompatible" aria-label="Enlarge RADIUS · Selected but incompatible" aria-haspopup="dialog"><img fetchpriority="high" src="assets/auth-q3-tags.png" width="1728" height="990" alt="An Incompatible label and tooltip explain the conflict. A banner suggests alternatives."></button>
  <figcaption>RADIUS · Selected but incompatible<span aria-hidden="true">Enlarge ↗</span></figcaption></figure>
     </div>
-    <dl class="facts">
-      <div><dt>My role</dt><dd>Product design, research facilitation, roadmap proposals and cross-team handoff</dd></div>
-      <div><dt>Research</dt><dd>14 admins in the first study and 7 in the second</dd></div>
-      <div><dt>Jan 2025 – Dec 2026</dt><dd>Dynamic labels entered development. Preset designs were complete. Windows Logon consolidation was still under review.</dd></div>
+    <dl class="duo-facts">
+      <div><dt>My role</dt><dd>Senior Product Designer</dd></div>
+      <div><dt>Ownership</dt><dd>Policy UX, research, roadmap proposals and cross-team handoff</dd></div>
+      <div><dt>Project timeline</dt><dd>Jan 2025 – Dec 2026</dd></div>
+      <div><dt>Research</dt><dd>14 admins in study 1<br>7 admins in study 2</dd></div>
     </dl>
+    <p class="project-status"><strong>Status at handoff</strong> Dynamic labels entered development. Preset designs were complete. Windows Logon consolidation was still under review.</p>
     <nav class="jump" aria-label="Jump to"><a href="#plans">Roadmap evolution ↓</a><a href="#fall-voices">▶ Study 1 highlights · 4:31</a><a href="#os-voices">▶ Study 2 highlights · 7:43</a></nav>
     <article>
       <section id="diagnosis">
         <p class="eyebrow">01 / Defining the problem · Early 2025</p>
         <h2>Finding the right checkbox could still leave a gap</h2>
-        <p>Between 2015 and early 2025, Duo’s list grew from 8 methods to 13. Three had nested settings. Regrouping them could make the page easier to scan, but one example in the Group PM’s brief made me look at what happened after an admin checked a box.</p>
+        <p>Every time Duo introduced a stronger authentication method, we added another checkbox. Between 2015 and early 2025, the list grew from 8 methods to 13. Three had nested settings. My design lead wanted to make the list easier to scan.</p>
+        <p>When we invited PMs from other teams to share customer pain points, a different concern surfaced. Admins could check a box and still leave important sign-ins unprotected. One example in the Group PM’s brief made that risk concrete.</p>
         <p class="lead">A security leader believed Verified Duo Push was enabled company-wide. At the time, it didn’t work for the remote desktop sign-ins they most wanted to protect.</p>
         <p>We had no agreed roadmap, dedicated researcher or reliable estimate of how often this happened. I gathered the examples our Group PM shared in Slack, interviewed PMs across product lines and checked their observations against existing customer calls and public documentation. I built a dependency map and a compatibility matrix so my PM and I could decide which problems to tackle first.</p>
         <dl class="evidence">
@@ -272,15 +268,14 @@
         <p>Reusing a single list could remove offline access for some employees or unexpectedly grant passwordless access to others. Both teams could compare the cost of A and B while verifying that any future migration would preserve existing permissions.</p>
       </section>
       <section id="impact">
-        <p class="eyebrow">06 / Outcomes and reflection</p>
+        <p class="eyebrow">06 / Outcomes and handoff</p>
         <h2>Two studies shaped a three-phase roadmap</h2>
         <dl class="evidence">
           <div><dt>01 · Will it work?</dt><dd>The team agreed on phase one in May 2026. Dynamic labels and application banners entered development with rules for tailoring recommendations to each integration.</dd></div>
-          <div><dt>02 · What should I choose?</dt><dd>I finished the bottom-menu design in June and moved templates to the top with a comparison view at year-end. The next test would measure whether admins find templates sooner and can explain what changed.</dd></div>
+          <div><dt>02 · What should I choose?</dt><dd>I finished the bottom-menu design in June and moved templates to the top with a comparison view at year-end.</dd></div>
           <div><dt>03 · Who is affected?</dt><dd>We completed Windows Logon research. Both teams had prototypes and group scenarios to test while weighing a full migration and short-term warnings.</dd></div>
         </dl>
-        <h3>Next, I’d test whether admins can predict the outcome</h3>
-        <p>We don’t yet have post-launch data on misconfiguration or adoption. Before saving, I’d ask admins to predict how Group C would sign in. Then I’d measure how many could find the right policy, resolve the conflict and preserve access for everyone else. That would tell us whether the design helped admins protect the sign-ins they intended to protect.</p>
+        <p>After the reorganization, I moved to another product and no longer owned this project. I returned for four days to support the team’s design decisions. The project PM took responsibility for putting those decisions into practice with engineering.</p>
       </section>
     </article>
 <section class="project-end" aria-label="More selected work"><p class="eyebrow">More selected work</p><div class="project-end-links"><a class="project-end-link" href="index.html#work">← Back to portfolio</a><a class="project-end-link" href="passwordless.html">Passwordless Windows Logon →</a></div></section></main><footer class="project-footer"><div class="wrap project-footer-inner"><span>© 2026 Blair Shen · Senior Product Designer</span><a href="#main">Back to top ↑</a></div></footer>
@@ -298,7 +293,7 @@
       <div class="reader-row"><a href="#conflict">04 Conflicting settings</a></div>
       <div class="reader-row"><a href="#os-voices">▶ Study 2 highlights</a></div>
       <div class="reader-row"><a href="#return">05 Four days back</a></div>
-      <div class="reader-row"><a href="#impact">06 Outcomes and next steps</a></div>
+      <div class="reader-row"><a href="#impact">06 Outcomes and handoff</a></div>
     </nav>
   </aside>
   <dialog id="viewer" aria-labelledby="viewtitle">
@@ -348,8 +343,15 @@
         photo.alt = source.alt;
         pane.style.setProperty('--natural', source.getAttribute('width')+'px');
         document.querySelector('#viewtitle').textContent = button.dataset.title;
+        const intro = !!button.closest('.auth-preview');
+        viewer.classList.toggle('auth-detail',intro);
         viewer.showModal();
         resizePhoto(false);
+        if (intro && (pane.clientWidth < source.clientWidth * 1.2 || innerHeight * .74 < source.clientHeight * 1.2)) {
+          resizePhoto(true);
+          pane.scrollTo(photo.offsetWidth * .43 - pane.clientWidth / 2,
+                        photo.offsetHeight * .48 - pane.clientHeight / 2);
+        }
       };
     }
     scale.onclick = () => {resizePhoto(!pane.classList.contains('full'));pane.focus()};
