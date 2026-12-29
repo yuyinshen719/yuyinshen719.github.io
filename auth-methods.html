@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Auth Method Redesign | Blair Shen</title><link href="assets/favicon-32x32.png" rel="icon" type="image/png"><link href="assets/apple-touch-icon.png" rel="apple-touch-icon"><link href="assets/site.css" rel="stylesheet"><style>.read-progress{position:fixed;top:0;left:0;height:3px;background:#b7f58b;width:0;z-index:50;pointer-events:none}</style><link rel="stylesheet" href="assets/tunnel-reader.css"><link rel="stylesheet" href="assets/project-ending.css">  <style>
+    html {scroll-padding-top:0}
+    .overlap{margin:28px 0;padding:24px;background:#19231e;border-radius:14px}
+    .overlap strong{float:right;margin-left:12px}
+    .bar{height:10px;background:#36473d;margin:10px 0 18px;border-radius:6px;clear:both}
+    .bar div{background:#b7f58b;border-radius:6px;height:100%}
+    .overlap small{color:#c1cfc4}
+    #viewer { width:94vw; padding:12px; overflow:hidden; }
+    #viewer header { display:flex; align-items:center; justify-content:space-between; gap:8px; padding-bottom:12px; }
+    #viewer button { margin:0; white-space:nowrap; font-size:15px; }
+    #viewer strong { margin-right:auto; font-size:15px; }
+    #pane { overflow:auto; overscroll-behavior:contain; max-height:74dvh; background:#202922; }
+    #pane img { width:100%; height:auto; max-width:none; max-height:74dvh; }
+    #pane.full img { width:var(--natural); max-height:none; }
+    body:has(dialog[open]) { overflow:hidden; }
+
+    .story {padding:clamp(42px,6vw,92px) 0 64px;container-type:inline-size}
+    .story p {color:#d0d9d1;line-height:1.9;max-width:43em}
+    .story .eyebrow, .story strong, summary {color:#b7f58b}
+    h1 {font-size:clamp(35px,4.4cqw,54px);line-height:1.26;letter-spacing:-.04em}
+    h2 {font-size:clamp(27px,3.5cqw,41px);line-height:1.35;text-wrap:balance;margin-bottom:24px}
+    h3 {font-size:22px;line-height:1.45;margin-top:28px}
+    .hero,.split {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%}
+    .hero p:last-child {margin:22px 0 0;font-size:18px}
+    .hero figure,.split figure {margin:0}
+    .hero figure button {aspect-ratio:1.4}
+    .hero figure img {width:250%;max-width:none;transform:translate(-20%,-30%)}
+    figure {margin:30px 0 16px}
+    figure button {border:1px solid #405346;display:block;width:100%;padding:0;border-radius:14px;overflow:hidden;background:#202822;cursor:zoom-in}
+    figure img {width:100%;height:auto}
+    figcaption {font-size:14px;color:#b8c4bb;display:flex;justify-content:space-between;gap:10px;padding-top:10px}
+    figcaption span {color:#b7f58b;white-space:nowrap}
+    .facts {display:grid;grid-template-columns:1.1fr .95fr 1.2fr;gap:24px;margin:44px 0 0;padding:24px 0;border-top:1px solid #3d5042}
+    dt {color:#b7f58b;font-size:14px;font-weight:650}
+    dd {margin:6px 0 0;color:#edf2ea}
+    article {max-width:890px;margin:auto}
+    .story article section {padding:clamp(44px,7cqw,76px) 0;border-top:1px solid #3d5042}
+    .story .lead {font-size:clamp(19px,2.1cqw,23px);line-height:1.75;color:#f2f5ef}
+    details {margin-top:24px;border:1px solid #394b40;background:#161e19;border-radius:14px;padding:0 20px}
+    summary {cursor:pointer;padding:16px 0;font-weight:600}
+    details figure {margin:10px 0 20px}
+    .gallery {margin:28px 0}
+    .switch {display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+    .switch button {border-radius:24px;font-size:15px;padding:8px 16px;cursor:pointer;color:inherit;background:none;border:1px solid #546b59}
+    .switch button[aria-pressed=true] {background:#b7f58b;color:#101413;border-color:#b7f58b}
+    .gallery figure {margin:0}
+    #pic-fall-list figure,#pic-fall-package figure {max-width:760px;margin:auto}
+    #pic-fall-list figure button {aspect-ratio:1999/2809;display:flex;align-items:flex-start}
+    #pic-fall-package figure button {aspect-ratio:1440/2268;display:flex;align-items:flex-start}
+    .story .evidence {padding:clamp(16px,3cqw,32px);margin:26px 0;border:1px solid #3d5042}
+    .story .evidence div {padding:0;grid-template-columns:minmax(165px,26%) minmax(0,1fr);gap:clamp(18px,3cqw,36px)}
+    .evidence div + div {margin-top:18px;border-top:1px solid #344439}
+    .story .evidence div + div {padding-top:18px}
+    .evidence dt,.evidence dd {line-height:1.55;overflow-wrap:anywhere}
+    @container (max-width:630px){.story .evidence div{grid-template-columns:1fr;gap:5px}}
+    figcaption span {white-space:nowrap}
+    #viewer header {flex-wrap:wrap}
+    #viewer strong {flex:1 1 200px}
+    @media(max-width:540px){#viewer strong{flex-basis:100%;line-height:1.25}#viewer header{justify-content:flex-end}#pane,#pane img{max-height:65dvh}}
+    .evidence div {display:grid}
+    .evidence dt {font-size:17px}
+    .evidence dd {margin:0;color:#d0d9d1}
+    blockquote {border-left:3px solid #b7f58b;padding-left:22px;margin:30px 0;font-size:21px;line-height:1.65}
+    blockquote small {display:block;margin-top:10px;font-size:14px;color:#b7f58b}
+    .story a:hover,footer a:hover {text-decoration:underline}
+    #pane img {object-fit:contain}
+    #viewer {border:1px solid #405346;border-radius:16px;background:#131b16;color:#fff}
+    #viewer::backdrop {background:#050905df}
+    #viewer button {border:1px solid #405346;border-radius:20px;cursor:pointer;padding:6px 12px;background:#202922;color:#fff}
+    @container(max-width:780px){.hero,.split,.facts {grid-template-columns:1fr;gap:20px}.facts {gap:14px;margin-top:28px}.facts dd {margin-top:0}.hero p:last-child {font-size:17px}.hero figure {max-width:540px}}
+    @media(max-width:600px){.story .evidence div{grid-template-columns:1fr;gap:4px}.switch button{padding:8px 11px;font-size:14px}#viewer strong{font-size:13px}#viewer button{font-size:13px;padding:5px 8px}.story .eyebrow{letter-spacing:.08em}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    .jump {display:flex;flex-wrap:wrap;gap:12px 32px;border-top:1px solid #3d5042;padding:20px 0;color:#b7f58b;font-weight:600}
+    .metrics {display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:22px 0 12px;padding:20px 0;border-block:1px solid #3d5042}
+    .metrics strong {display:block;font-size:clamp(34px,5vw,56px);line-height:1.3}
+    .story .note,.film small {font-size:14px;color:#b6c6b9}
+    .film {margin:22px auto;text-align:center}
+    .screen {position:relative;width:96%;margin:auto;padding:17px 8px 9px;background:linear-gradient(#39433e,#101111);border:1px solid #526057;border-radius:15px 15px 4px 4px}
+    .screen::before {content:"";position:absolute;top:5px;width:6px;height:6px;background:#0c110f;border-radius:50%}
+    .screen video {display:block;background:black;width:100%;aspect-ratio:16/9;object-fit:contain}
+    .screen #interview-fall {aspect-ratio:1440/560}
+    .screen #interview-os {aspect-ratio:1616/762}
+    .screen #roadmap-april {aspect-ratio:1280/606}
+    .screen video:fullscreen {height:100%;width:100%;object-fit:contain}
+    .base {border-radius:0 0 15px 15px;height:11px;background:linear-gradient(#acb5ac,#58625c 40%,#1a201e);margin-bottom:10px}
+    .voices {display:grid;margin-bottom:36px}
+    .voices button {display:grid;grid-template-columns:100px 1fr;text-align:left;gap:10px;align-items:baseline;cursor:pointer;border:0;border-top:1px solid #3d5042;background:none;font:inherit;color:inherit;padding:15px 8px}
+    .voices button span:first-child {color:#b7f58b;font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+    .voices button:hover,.voices button[aria-current] {background:#203227}
+    .gallery details figure {margin-bottom:18px}
+    @media(max-width:600px){.voices button{grid-template-columns:70px 1fr;padding:13px 2px;font-size:16px}.jump{font-size:14px;gap:12px}.screen{width:99%;padding:14px 3px 4px}.screen video{min-height:155px}.metrics{font-size:15px}}
+      .story p {line-height:1.68;max-width:70ch}
+    .story h1,.story h2,.story h3 {text-wrap:balance}
+    .story h1 {line-height:1.12}
+    .story .eyebrow {letter-spacing:.08em}
+    .story .facts dd {line-height:1.5}
+    .story .hero>div,.story .split>div {min-width:0}
+    @container(max-width:480px){.metrics{gap:14px}.story .switch {display:grid;grid-template-columns:1fr 1fr}.switch button {padding:9px 6px}}
+  </style>
+</head>
+<body class="tunnel-case project-ending-ready"><div aria-hidden="true" class="read-progress"></div><a class="skip" href="#main">Skip to content</a><header class="sitehead"><nav class="wrap nav"><a class="brand" href="index.html">blair<span class="accent">.</span></a><div class="navlinks"><a aria-current="page" href="index.html#work">Work</a><a href="about.html">About</a><a href="resume.html">Resume</a><a href="https://www.linkedin.com/in/yu-yin-shen/" rel="noopener" target="_blank">Contact ↗</a></div></nav></header><main class="wrap story" id="main">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">Cisco Duo / Auth Method Redesign</p>
+        <h1>More ways to sign in.<br><span class="accent">Which ones work?</span></h1>
+        <p>Every time Duo introduced a stronger authentication method, we added another checkbox. My design lead wanted to make the growing list easier to scan. When we invited product managers from other teams to share customer pain points, a different concern surfaced.</p>
+        <p>Admins could check a box and still leave important sign-ins unprotected. I brought both teams’ goals together by designing a way for admins to see which sign-ins a method would protect as they chose it.</p>
+      </div>
+<figure class=""><button type="button" data-title="RADIUS · Selected but incompatible" aria-label="Enlarge RADIUS · Selected but incompatible" aria-haspopup="dialog"><img fetchpriority="high" src="assets/auth-q3-tags.png" width="1728" height="990" alt="An Incompatible label and tooltip explain the conflict. A banner suggests alternatives."></button>
+ <figcaption>RADIUS · Selected but incompatible<span aria-hidden="true">Enlarge ↗</span></figcaption></figure>
+    </div>
+    <dl class="facts">
+      <div><dt>My role</dt><dd>Product design, research facilitation, roadmap proposals and cross-team handoff</dd></div>
+      <div><dt>Research</dt><dd>14 admins in the first study and 7 in the second</dd></div>
+      <div><dt>Jan 2025 – Dec 2026</dt><dd>Dynamic labels entered development. Preset designs were complete. Windows Logon consolidation was still under review.</dd></div>
+    </dl>
+    <nav class="jump" aria-label="Jump to"><a href="#plans">Roadmap evolution ↓</a><a href="#fall-voices">▶ Study 1 highlights · 4:31</a><a href="#os-voices">▶ Study 2 highlights · 7:43</a></nav>
+    <article>
+      <section id="diagnosis">
+        <p class="eyebrow">01 / Defining the problem · Early 2025</p>
+        <h2>Finding the right checkbox could still leave a gap</h2>
+        <p>Between 2015 and early 2025, Duo’s list grew from 8 methods to 13. Three had nested settings. Regrouping them could make the page easier to scan, but one example in the Group PM’s brief made me look at what happened after an admin checked a box.</p>
+        <p class="lead">A security leader believed Verified Duo Push was enabled company-wide. At the time, it didn’t work for the remote desktop sign-ins they most wanted to protect.</p>
+        <p>We had no agreed roadmap, dedicated researcher or reliable estimate of how often this happened. I gathered the examples our Group PM shared in Slack, interviewed PMs across product lines and checked their observations against existing customer calls and public documentation. I built a dependency map and a compatibility matrix so my PM and I could decide which problems to tackle first.</p>
+        <dl class="evidence">
+          <div><dt>Will it work here?</dt><dd>A method that works on the web may fail on a remote desktop. I mapped 13 authentication options across 12 environments to make those differences visible.</dd></div>
+          <div><dt>What else do I need?</dt><dd>Bluetooth autofill for verification codes also required admins to enforce Duo Desktop elsewhere. The autofill checkbox made that dependency easy to miss.</dd></div>
+          <div><dt>What if it fails?</dt><dd>A policy could allow several methods. The list showed everything an admin selected but gave little indication of what employees would see first or when a weaker fallback would take over.</dd></div>
+        </dl>
+<figure class=""><button type="button" data-title="Compatibility matrix · 2025 exploration" aria-label="Enlarge Compatibility matrix · 2025 exploration" aria-haspopup="dialog"><img src="assets/auth-matrix.png" width="2144" height="680" alt="Matrix of 12 environments and 13 methods, with checkmarks, crosses and version requirements."></button>
+ <figcaption>Compatibility matrix · 2025 exploration<span aria-hidden="true">Enlarge ↗</span></figcaption></figure>
+        <p>I proposed publishing the matrix in our documentation. But admins would only look it up if they already suspected a problem. I shifted my next experiments to the moment they made a choice.</p>
+
+        <figure><button type="button" data-title="Dependency map · From device versions to related settings" aria-label="Enlarge Dependency map · From device versions to related settings" aria-haspopup="dialog"><img src="assets/auth-dependencies.png" width="2420" height="1840" alt="Bluetooth autofill and strict proximity requirements side by side, with Passport, passwordless and Verified Duo Push dependencies below."></button><figcaption>Dependency map · From device versions to related settings<span>Enlarge ↗</span></figcaption></figure>
+      </section>
+      <section id="plans">
+        <p class="eyebrow">Product direction / Feb–Aug 2025</p>
+        <h2>I used prototypes to give PMs a roadmap they could debate</h2>
+        <p class="lead">We didn’t have the capacity for a full redesign. I organized nine concepts around three moments when admins make decisions. That gave us a way to compare the value and cost of intervening at each step.</p>
+        <h3>First proposal · Catch errors in the existing form</h3>
+        <p>Before choosing, admins could start with a goal like preventing MFA fatigue. During setup, the form could flag conflicting choices. Before saving, it could list apps still at risk. Each approach needed different data and engineering effort.</p>
+        <p>In April, I called this phase First Aid. I compared showing prerequisites in a sidebar with placing them beside each option. With stakeholders still divided, we watched admins configure Verified Duo Push in a task-based test. Their feedback supported separating recommended methods from the rest.</p>
+        <div class="film"><div class="screen"><video controls playsinline preload="metadata" id="roadmap-april" aria-label="My phased proposal · April 2025 · 13:03" poster="assets/auth-roadmap-april.jpg" src="assets/auth-roadmap-april.mp4"></video></div><div class="base"></div><small>My phased proposal · April 2025 · 13:03</small></div>
+        <h3>Second proposal · Where could Cisco’s AI investment help admins?</h3>
+        <p>In mid-to-late April, Cisco began encouraging teams to explore AI. My manager and I saw an opportunity to secure resources. I reviewed internal and public strategy materials and executive presentations, then mapped three ideas to Cisco Security Cloud’s priorities. Assist would flag errors, Augment would suggest alternatives and Automate would anticipate the impact on sign-ins.</p>
+        <figure><button type="button" data-title="My roadmap compared approaches with and without AI" aria-label="Enlarge My roadmap compared approaches with and without AI" aria-haspopup="dialog"><img src="assets/auth-ai-strategy.png" width="4096" height="3105" alt="Three phases aligned to Assist, Augment and Automate, with alternative designs and risks for each approach."></button><figcaption>My roadmap compared approaches with and without AI<span>Enlarge ↗</span></figcaption></figure>
+        <p>I reached out to the AI Assistant PMs. Once the team set up its analytics tools and IT approved access, I learned to use Freeplay to review admin questions. One admin wanted to know whether Windows Hello worked with Duo for Windows sign-in. I added prompts to the policy prototype so admins could ask about compatibility in their own environment.</p>
+        <figure><button type="button" data-title="AI Assistant concept · Check compatibility during setup" aria-label="Enlarge AI Assistant concept · Check compatibility during setup" aria-haspopup="dialog"><img src="assets/auth-ai-prompts.png" width="1900" height="1238" alt="Suggested questions above the list cover policy impact, potentially blocked sign-ins and incompatible integrations."></button><figcaption>AI Assistant concept · Check compatibility during setup<span>Enlarge ↗</span></figcaption></figure>
+        <h3>June checkpoint · What could the data tell us?</h3>
+        <div class="metrics"><div><strong>19%</strong>of authentications used phishing-resistant methods</div><div><strong>30%</strong>used factors Duo classified as more secure</div></div>
+        <p class="note">Both figures refer to Universal Prompt authentications as of June 2025. The categories can overlap. Adding them could double-count some sign-ins, and neither figure measures misconfiguration.</p>
+        <p>I presented these figures alongside PM interviews, the matrix, task tests and AI conversations. We could see which methods people rarely used. We still needed to learn what kept admins from switching.</p>
+        <h3>Third proposal · Turn long-term ideas into testable choices</h3>
+        <p>Three ideas resonated with product stakeholders. The Integration Calculator would check compatibility. The Secure Auth Maximizer would show where an existing deployment could offer stronger protection. Preset bundles would give admins a starting configuration.</p>
+        <p>In July and August, I explored grouping methods by recommendation or sign-in type and letting admins choose a security bundle. With little room to change the editor, the Policy team and I tried Quick Pick templates inside the existing “What does Duo recommend?” menu at the bottom. I also explored different guidance for Essentials, Advantage and Premier customers.</p>
+        <figure><button type="button" data-title="Quick Pick templates in the existing menu" aria-label="Enlarge Quick Pick templates in the existing menu" aria-haspopup="dialog"><img src="assets/auth-summer-picks.png" width="1294" height="552" alt="Templates for high-value web apps, Unix and Windows RDP appear on the left, with settings for the selected template on the right."></button><figcaption>Quick Pick templates in the existing menu<span>Enlarge ↗</span></figcaption></figure>
+        <p>The new fiscal year finally brought resources for customer interviews. I went in with one question. Even if admins knew which option was safer, would they turn off the old one?</p>
+      </section>
+      <section id="choice">
+        <p class="eyebrow">02 / Study 1 · Oct–Nov 2025</p>
+        <h2>Why keep SMS when stronger options exist?</h2>
+        <p class="lead">Before switching off SMS, admins needed to know who might be locked out tomorrow.</p>
+        <p>My PM and I interviewed 14 admins remotely. I asked them to recall the last time they considered disabling a weaker method, then watched them configure a policy. One task was to prioritize Push for Mac users while keeping bypass codes and SMS available.</p>
+
+        <p class="note">Oct 29–Nov 13, 2025 · 4 managed service providers, 6 small and midsize businesses, 2 midmarket organizations, 1 educational institution and 1 nonprofit. Plan mix included 4 Essentials, 5 Advantage and 5 Premier participants.</p>
+        <div id="fall-voices" class="listen">
+          <h3>How did admins turn a compatibility table into a policy?</h3>
+          <div class="film"><div class="screen"><video controls playsinline preload="metadata" id="interview-fall" aria-label="Study 1 highlights · 4:31" poster="assets/auth-interview-fall.jpg" src="assets/auth-interview-fall.mp4"></video></div><div class="base"></div><small>Study 1 highlights · 4:31</small></div>
+          <p class="note">Select a paraphrase to hear the admin’s own words.</p>
+          <div class="voices"><button type="button" aria-controls="interview-fall" data-seconds="27"><span>▶ 0:27</span><span>I’d like to pick a goal and have the system fill in the settings for me.</span></button><button type="button" aria-controls="interview-fall" data-seconds="145"><span>▶ 2:25</span><span>I have to remember the items in the table, go back to check the boxes, then look again to make sure.</span></button><button type="button" aria-controls="interview-fall" data-seconds="225"><span>▶ 3:45</span><span>If I have a compliance standard to meet, filters help me narrow down my options.</span></button><button type="button" aria-controls="interview-fall" data-seconds="249"><span>▶ 4:09</span><span>I can remove methods marked as discouraged and add just the ones I need.</span></button></div>
+        </div>
+        <h3 id="prototype-rounds">Four iterations, from bundles to fallback order</h3>
+        <p>After each session, we compared the admin’s goal with the options they kept. I used Figma Make to revise the prototype between interviews, sometimes with only 30 minutes to spare.</p>
+<div class="gallery"><div class="switch" role="group" aria-label="Compare four research prototypes"><button type="button" aria-pressed="true" aria-controls="pic-fall-package">01 Bundles</button><button type="button" aria-pressed="false" aria-controls="pic-fall-list">02 Drag and drop</button><button type="button" aria-pressed="false" aria-controls="pic-fall-filter">03 Side by side</button><button type="button" aria-pressed="false" aria-controls="pic-fall-panel">04 Sidebar</button></div><div id="pic-fall-package"><p>Labels like “MFA fatigue protection” caught people’s attention, but “phishing resistant” meant different things to different admins. Choosing a bundle still left them unsure what employees would see first.</p><figure><button type="button" data-title="Participants 1–4 · Bundles" aria-label="Enlarge Participants 1–4 · Bundles" aria-haspopup="dialog"><img src="assets/auth-round-package.png" width="1440" height="2307" alt="Microsoft RDP or OWA selected in the Integration menu beside the Security package filter."></button><figcaption>Participants 1–4 · Bundles<span>Enlarge ↗</span></figcaption></figure></div>
+<div id="pic-fall-list" hidden><p>I let admins drag methods into preferred and fallback groups. The distinction became clearer, but the long list often pushed the drop targets below the fold.</p><figure><button type="button" data-title="Participant 5 · Drag and drop" aria-label="Enlarge Participant 5 · Drag and drop" aria-haspopup="dialog"><img src="assets/auth-round-list.png" width="1999" height="3805" alt="A vertical list of draggable methods above the preferred and fallback groups."></button><figcaption>Participant 5 · Drag and drop<span>Enlarge ↗</span></figcaption></figure></div>
+<div id="pic-fall-filter" hidden><p>I moved available methods to the left and ranking to the right. Admins could filter by security goal or compliance requirement while keeping an eye on their fallbacks.</p><figure><button type="button" data-title="Participants 6–11 · Side by side" aria-label="Enlarge Participants 6–11 · Side by side" aria-haspopup="dialog"><img src="assets/auth-round-filter.png" width="2385" height="1548" alt="ISO/IEC 27000 filtered methods on the left, with ranking and fallback areas on the right."></button><figcaption>Participants 6–11 · Side by side<span>Enlarge ↗</span></figcaption></figure></div>
+<div id="pic-fall-panel" hidden><p>I moved filters into a sidebar so admins could shortlist compatible methods and then rank them on the main page. We still needed to test whether they could predict when a fallback would take over.</p><figure><button type="button" data-title="Participants 12–14 · Sidebar" aria-label="Enlarge Participants 12–14 · Sidebar" aria-haspopup="dialog"><img src="assets/auth-round-panel.png" width="1932" height="987" alt="The Auth Setup Assistant sidebar lists seven methods that match the selected filters."></button><figcaption>Participants 12–14 · Sidebar<span>Enlarge ↗</span></figcaption></figure></div>
+</div>
+        <h3>Would admins find the documentation on their own?</h3>
+        <dl class="evidence">
+          <div><dt>22 / 15,078</dt><dd>Over 30 days, admins clicked the Authentication Methods navigation link 15,078 times and the documentation link in the Dependencies and Warnings panel just 22 times. In interviews, admins found the table useful when we showed it to them, but they didn’t always look for it during setup.</dd></div>
+          <div><dt>18%</dt><dd>Of policies with proximity verification enabled at the time of the report, 18% applied to Windows Logon or RDP. I wondered whether admins expected web authentication rules to carry over to Windows.</dd></div>
+        </dl>
+        <p>Across four iterations, admins needed to distinguish what they allowed from what they preferred. Some still needed a hint to discover drag and drop. Since participants saw different versions, these sessions couldn’t tell us which design won.</p>
+      </section>
+      <section id="scope">
+        <p class="eyebrow">03 / Product trade-offs · Feb–Mar 2026</p>
+        <h2>Fix misleading recommendations first</h2>
+        <p>I brought three questions back to planning. Which methods work here? What will employees see first? Who could lose access? Answering all three at once would mean changing the recommendation rules, the selection interface and the policy model.</p><p>With limited engineering capacity, our PM chose dynamic labels for phase one. I translated the compatibility matrix into three states. First we ruled out methods that wouldn’t work, then we ranked the remaining options by security.</p>
+        <dl class="evidence">
+          <div><dt>Incompatible</dt><dd>The integration doesn’t support this method. Keep the existing selection visible and explain the missing requirement so the admin can see the problem.</dd></div>
+          <div><dt>Recommended</dt><dd>Highlight the compatible options with the highest security rating.</dd></div>
+          <div><dt>Not recommended</dt><dd>The method works, but stronger options exist. Admins can keep it as a fallback if needed.</dd></div>
+        </dl>
+        <p>We limited compatibility checks to existing policies covering a single integration type. Mixed environments and cases with insufficient data kept static labels. That reduced engineering work but left a risk that admins might read a general recommendation as a guarantee of compatibility.</p>
+        <details><summary>How would admins find the right policy from an application page?</summary>
+        <p>The legacy page had few reusable components. I adapted its banner to suggest alternatives based on integration type and added a “Review policies” action to take admins back to their settings.</p>
+<figure class=""><button type="button" data-title="RADIUS and Unix banner examples" aria-label="Enlarge RADIUS and Unix banner examples" aria-haspopup="dialog"><img loading="lazy" src="assets/auth-q3-banner.png" width="1294" height="1071" alt="The same banner offers different recommendations for RADIUS and Unix, with a button to review policies."></button>
+ <figcaption>RADIUS and Unix banner examples<span aria-hidden="true">Enlarge ↗</span></figcaption></figure></details>
+      </section>
+      <section id="conflict">
+        <p class="eyebrow">04 / Study 2 · Apr–Jun 2026</p>
+        <h2>Both pages looked right. Why did Windows still ask for a password?</h2>
+        <p>My PM and I presented admins from 7 organizations with a conflict. The application page allowed Group C to sign in to Windows without a password, but a policy for the same group disabled Duo Push, a prerequisite. Some spotted it immediately. Others assumed the system would prevent them from saving.</p>
+        <div class="split">
+          <div><p class="lead">5 of 7 admins looked for the setting in Policies first. 6 of 7 had struggled with settings spread across pages.</p>
+          <p>I recommended bringing settings into Policies and keeping a separate conflict check. Even with everything on one page, admins needed to know which rule affected which group.</p></div>
+<figure class=""><button type="button" data-title="Show where each method works" aria-label="Enlarge Show where each method works" aria-haspopup="dialog"><img loading="lazy" src="assets/auth-os-logon-options.png" width="793" height="729" alt="Duo Mobile Proximity Verification expands to show 2FA, passwordless SSO, passwordless OS logon and offline access."></button>
+ <figcaption>Show where each method works<span aria-hidden="true">Enlarge ↗</span></figcaption></figure></div>
+        <h3>Six months later, did ranking still matter?</h3>
+        <p>In one interview, I showed a static image of the two-column drag-and-drop design again. The admin explained that a long list of checked methods made it hard to tell what employees would see first.</p>
+        <blockquote>Being able to set the order would make a big difference.<small>Admin feedback, paraphrased · The comment supports ranking. We still needed to test the drag interaction.</small></blockquote>
+
+        <div class="listen" id="os-voices">
+          <div class="film"><div class="screen"><video controls playsinline preload="metadata" id="interview-os" aria-label="Study 2 highlights · 7 clips · 7:43" poster="assets/auth-interview-os.jpg" src="assets/auth-interview-os.mp4"></video></div><div class="base"></div><small>Study 2 highlights · 7 clips · 7:43</small></div>
+          <p class="note">Select a paraphrase to play the corresponding clip.</p>
+          <div class="voices"><button type="button" aria-controls="interview-os" data-seconds="0"><span>▶ 0:00</span><span>Just figuring out where to turn on passwordless sign-in took some work.</span></button><button type="button" aria-controls="interview-os" data-seconds="40"><span>▶ 0:40</span><span>With everything checked, I can’t tell what users get by default. Ranking would make a big difference.</span></button><button type="button" aria-controls="interview-os" data-seconds="70"><span>▶ 1:10</span><span>I’d look under Policies first. I was surprised to find it under Applications.</span></button><button type="button" aria-controls="interview-os" data-seconds="136"><span>▶ 2:16</span><span>If I collapse this section, can I still see what I selected?</span></button><button type="button" aria-controls="interview-os" data-seconds="242"><span>▶ 4:02</span><span>It would save me time if I didn’t have to enable Push in a separate policy.</span></button><button type="button" aria-controls="interview-os" data-seconds="290"><span>▶ 4:50</span><span>It looks intuitive enough for someone to set up even if they’re new to the product.</span></button><button type="button" aria-controls="interview-os" data-seconds="335"><span>▶ 5:35</span><span>It would help if hovering over a method showed me where it works.</span></button></div>
+        </div>
+        <h3>Three issues remained even with the settings together</h3>
+        <p>In 5 sessions, admins shared their live consoles. All 7 reacted neutrally or positively to consolidation, but that didn’t tell us whether they could spot a conflict across pages.</p>
+        <dl class="evidence">
+          <div><dt>5 of 7 · Long lists</dt><dd>I proposed labeling each option with its scope across 2FA, passwordless SSO and OS logon, and keeping a summary visible when collapsed. Participants disagreed about the best grouping.</dd></div>
+          <div><dt>3 of 7 · Remembered devices</dt><dd>One admin set a four-hour window without realizing it didn’t apply to passwordless sign-in. I recommended explaining how unlocking would change at the point of selection.</dd></div>
+          <div><dt>Group conflicts</dt><dd>Some admins had to read the settings twice. Others expected an automatic warning. I proposed naming the affected group, explaining the cause and linking to the policy before saving.</dd></div>
+        </dl>
+        <h3>A handoff roadmap built around three decisions</h3>
+        <p>A reorganization moved me to another product as we were finishing the study. I used AI to compare transcripts with our research goals, flag relevant moments and edit clips. After completing the report on June 22, I used AI to build an HTML handoff that linked each phase to findings, specs and designs for the incoming PM.</p>
+        <p>I reordered the roadmap around customer needs and engineering constraints. Correct misleading recommendations first, let admins try presets next, then tackle OS logon consolidation and its implications for group access.</p>
+        <figure><button type="button" data-title="Handoff · Development, design and research status by phase" aria-label="Enlarge Handoff · Development, design and research status by phase" aria-haspopup="dialog"><img loading="lazy" src="assets/auth-dossier-roadmap.png" width="1830" height="1586" alt="Dynamic labels in development, preset design complete and OS logon research complete."></button><figcaption>Handoff · Development, design and research status by phase<span>Enlarge ↗</span></figcaption></figure>
+      </section>
+      <section id="return">
+        <p class="eyebrow">05 / Cross-team decisions · Nov–Dec 2026</p>
+        <h2>Four days back with the team. What could we move forward?</h2>
+        <p>After my transfer, the PM and engineers still working on the project needed design support. I returned for two days in November and two in December. We wanted to see whether we could break phase three into smaller changes.</p>
+        <h3 id="top-presets">November · Put presets before the checklist</h3>
+        <p>In the June handoff, admins had to scroll past every method and open “What does Duo recommend?” to find templates. After the reorganization, we had more freedom to change the layout. Could admins start with a security goal and skip reading every checkbox?</p>
+        <p>I placed three recommended presets at the top of Authentication Methods. Admins could compare tags like Phishing resistant, High security and Duo Desktop, choose a preset and review the individual settings below.</p>
+        <figure>
+          <button type="button" data-title="Nov–Dec 2026 · Presets at the top" aria-label="Enlarge presets and authentication settings" aria-haspopup="dialog">
+            <img loading="lazy" src="assets/auth-nov-presets-top.png" width="2464" height="1674" alt="Three preset cards with the first selected, followed by Compare selections, the 2FA checklist and Duo Desktop policy detection.">
+          </button>
+          <figcaption>Nov–Dec 2026 experiment · Compare presets before reviewing individual settings<span>Enlarge ↗</span></figcaption>
+        </figure>
+        <details><summary>Compare with the June 2026 handoff · Presets at the bottom</summary>
+        <p>In the earlier design, I placed presets in the existing “What does Duo recommend?” section. Admins creating a policy could try a combination and tailor it to their environment.</p>
+        <figure><button type="button" data-title="Quick presets" aria-label="Enlarge Quick presets" aria-haspopup="dialog"><img loading="lazy" src="assets/auth-handoff-presets.png" width="1294" height="474" alt="Three presets in the expanded recommendations section."></button><figcaption>Reusing the editor’s recommendations section<span aria-hidden="true">Enlarge ↗</span></figcaption></figure></details>
+        <h3>What changed when I applied this preset?</h3>
+        <p>Our PM shared feedback from a customer who applied a phishing-resistant template. Several boxes changed, but the admin couldn’t tell which ones. I added “Compare selections” below the cards to open a side-by-side view of the current policy, the recommended template and the admin’s unsaved draft.</p>
+<figure class=""><button type="button" data-title="Compare the draft, current policy and template" aria-label="Enlarge Compare the draft, current policy and template" aria-haspopup="dialog"><img loading="lazy" src="assets/auth-nov-compare.png" width="1016" height="610" alt="Current selection, Applied selection and High-value web application appear in columns, with an option to add more templates."></button>
+ <figcaption>Compare the draft, current policy and template<span aria-hidden="true">Enlarge ↗</span></figcaption></figure>
+        <h3>December · Test a fix before moving settings</h3>
+        <p>Windows Logon engineers pointed out that passwordless and offline access could apply to different groups. Moving everything to Policies might force some customers to split one policy into three.</p>
+        <p>I brought us back to Group C. Could an admin enabling passwordless sign-in find the policy that disabled Push from this page? I built three prototypes in Figma Make and recorded the flows so both teams could compare engineering effort and the steps admins would need to take.</p>
+<div class="gallery"><div class="switch" role="group" aria-label="Compare Windows Logon proposals"><button type="button" aria-pressed="true" aria-controls="pic-dec-102">A · Inline prompt</button><button type="button" aria-pressed="false" aria-controls="pic-dec-150">B · Policy list</button><button type="button" aria-pressed="false" aria-controls="pic-dec-225">C · Sign-in impact</button></div><div id="pic-dec-102" ><p>The PM favored starting here. It required little change and would let us measure how often admins went back to check. They still had to identify the right policy themselves.</p><figure class=""><button type="button" data-title="A · Reuse the existing policy link" aria-label="Enlarge A · Reuse the existing policy link" aria-haspopup="dialog"><img loading="lazy" src="assets/auth-dec-102.png" width="1440" height="500" alt="A yellow prompt directs admins to check Push in the policy section on the same page."></button>
+ <figcaption>A · Reuse the existing policy link<span aria-hidden="true">Enlarge ↗</span></figcaption></figure></div><div id="pic-dec-150" hidden><p>Windows Logon engineers preferred linking directly to relevant policies and considered showing the prompt only when a conflict existed. We still needed to estimate the effort to retrieve that list.</p><figure class=""><button type="button" data-title="B · Open a relevant policy in a new tab" aria-label="Enlarge B · Open a relevant policy in a new tab" aria-haspopup="dialog"><img loading="lazy" src="assets/auth-dec-150.png" width="1440" height="676" alt="The Review application policies dialog links to custom and global policies."></button>
+ <figcaption>B · Open a relevant policy in a new tab<span aria-hidden="true">Enlarge ↗</span></figcaption></figure></div><div id="pic-dec-225" hidden><p>I put the risk beside the checkbox so admins could see what a missing Push setting meant for employees before opening the policy list.</p><figure class=""><button type="button" data-title="C · Explain the potential fallback to passwords" aria-label="Enlarge C · Explain the potential fallback to passwords" aria-haspopup="dialog"><img loading="lazy" src="assets/auth-dec-225.png" width="1440" height="500" alt="A banner below the option explains password fallback and links to the relevant policies."></button>
+ <figcaption>C · Explain the potential fallback to passwords<span aria-hidden="true">Enlarge ↗</span></figcaption></figure></div></div>
+        <h3>The cost of consolidation depended on two group lists</h3>
+        <p>In a colleague’s analysis, about 49% of Windows Logon customers used the same settings across all or most integrations. Centralizing them could reduce repetitive work. But for the 306 customers who restricted both sign-in types by group on the same app, the lists weren’t interchangeable.</p>
+        <p>The same analysis estimated that about 3% of customers assigned different groups to individual settings. Their migration costs warranted closer study.</p><p>Team data showed 1,054 customers using passwordless sign-in and 6,743 using offline access with a password. These populations may overlap. The comparison below covers only the 306 customers who restricted both groups on the same app.</p>
+        <div class="overlap" aria-label="User overlap across both sign-in groups for 306 customers">
+          <div>Passwordless users also in the offline group <strong>79%</strong></div><div class="bar"><div style="width:79%"></div></div>
+          <div>Offline users also in the passwordless group <strong>32.2%</strong></div><div class="bar"><div style="width:32.2%"></div></div>
+          <small>Each percentage uses the first group in its row as the denominator. Offline access here requires a password.</small>
+        </div>
+        <p>Reusing a single list could remove offline access for some employees or unexpectedly grant passwordless access to others. Both teams could compare the cost of A and B while verifying that any future migration would preserve existing permissions.</p>
+      </section>
+      <section id="impact">
+        <p class="eyebrow">06 / Outcomes and reflection</p>
+        <h2>Two studies shaped a three-phase roadmap</h2>
+        <dl class="evidence">
+          <div><dt>01 · Will it work?</dt><dd>The team agreed on phase one in May 2026. Dynamic labels and application banners entered development with rules for tailoring recommendations to each integration.</dd></div>
+          <div><dt>02 · What should I choose?</dt><dd>I finished the bottom-menu design in June and moved templates to the top with a comparison view at year-end. The next test would measure whether admins find templates sooner and can explain what changed.</dd></div>
+          <div><dt>03 · Who is affected?</dt><dd>We completed Windows Logon research. Both teams had prototypes and group scenarios to test while weighing a full migration and short-term warnings.</dd></div>
+        </dl>
+        <h3>Next, I’d test whether admins can predict the outcome</h3>
+        <p>We don’t yet have post-launch data on misconfiguration or adoption. Before saving, I’d ask admins to predict how Group C would sign in. Then I’d measure how many could find the right policy, resolve the conflict and preserve access for everyone else. That would tell us whether the design helped admins protect the sign-ins they intended to protect.</p>
+      </section>
+    </article>
+<section class="project-end" aria-label="More selected work"><p class="eyebrow">More selected work</p><div class="project-end-links"><a class="project-end-link" href="index.html#work">← Back to portfolio</a><a class="project-end-link" href="passwordless.html">Passwordless Windows Logon →</a></div></section></main><footer class="project-footer"><div class="wrap project-footer-inner"><span>© 2026 Blair Shen · Senior Product Designer</span><a href="#main">Back to top ↑</a></div></footer>
+  <button class="reader-toggle" id="reader-toggle" aria-controls="reader-menu" aria-expanded="false">Contents</button>
+  <aside class="reader-menu" id="reader-menu" aria-label="Project contents">
+    <div class="reader-top"><strong>Project contents</strong><button id="reader-close" aria-label="Close contents">×</button></div>
+    <nav class="reader-links" aria-label="Sections">
+      <div class="reader-row"><a href="#main">Overview</a></div>
+      <div class="reader-row"><a href="#diagnosis">01 Finding the gaps</a></div>
+      <div class="reader-row"><a href="#plans">Roadmap evolution</a></div>
+      <div class="reader-row"><a href="#choice">02 Testing choices</a></div>
+      <div class="reader-row"><a href="#fall-voices">▶ Study 1 highlights</a></div>
+      <div class="reader-row"><a href="#prototype-rounds">Four prototypes</a></div>
+      <div class="reader-row"><a href="#scope">03 Scoping the first fix</a></div>
+      <div class="reader-row"><a href="#conflict">04 Conflicting settings</a></div>
+      <div class="reader-row"><a href="#os-voices">▶ Study 2 highlights</a></div>
+      <div class="reader-row"><a href="#return">05 Four days back</a></div>
+      <div class="reader-row"><a href="#impact">06 Outcomes and next steps</a></div>
+    </nav>
+  </aside>
+  <dialog id="viewer" aria-labelledby="viewtitle">
+    <header><strong id="viewtitle"></strong><button id="scale">Actual size</button><button id="dismiss">Close ×</button></header>
+    <div id="pane" tabindex="0" role="region" aria-label="Image viewer. Use arrow keys to scroll."><img alt=""></div>
+  </dialog>
+<script>(()=>{const progress=document.querySelector('.read-progress');function updateProgress(){const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?Math.min(100,Math.max(0,scrollY/max*100)):0)+'%'}addEventListener('scroll',updateProgress,{passive:true});addEventListener('resize',updateProgress);addEventListener('load',updateProgress);if('ResizeObserver' in window)new ResizeObserver(updateProgress).observe(document.body);updateProgress()})();</script>
+  <script src="assets/mobile/reader.js"></script>
+  <script>
+
+    const films = [...document.querySelectorAll('video')];
+    for(const film of films){
+      film.addEventListener('play',()=>films.forEach(other=>{if(other!==film)other.pause()}));
+      const cues = [...document.querySelectorAll('[data-seconds][aria-controls="'+film.id+'"]')];
+      film.addEventListener('timeupdate',()=>cues.forEach((el,i)=>{
+        if(film.currentTime>=+el.dataset.seconds && film.currentTime<Number(cues[i+1]?.dataset.seconds??Infinity)) el.setAttribute('aria-current','time');
+        else el.removeAttribute('aria-current');
+      }));
+      for(const cue of cues)cue.onclick=()=>{
+        film.currentTime=+cue.dataset.seconds;
+        film.play().catch(()=>film.focus());
+        film.focus({preventScroll:true});
+        film.scrollIntoView({block:'center'});
+      };
+    }
+    for(const gallery of document.querySelectorAll('.gallery')){
+      const buttons=gallery.querySelectorAll('.switch button');
+      for(const button of buttons) button.onclick=()=>{
+        gallery.querySelectorAll('video').forEach(v=>v.pause());
+        for(const item of buttons){
+          item.setAttribute('aria-pressed',String(item===button));
+          document.getElementById(item.getAttribute('aria-controls')).hidden=item!==button;
+        }
+      };
+    }
+    const viewer = document.querySelector('#viewer'), pane = document.querySelector('#pane');
+    const scale = document.querySelector('#scale'), photo = pane.querySelector('img');
+    function resizePhoto(full) {
+      pane.classList.toggle('full',full);
+      scale.textContent = full ? 'Fit image' : 'Actual size';
+      pane.scrollTo(0,0);
+    }
+    for (const button of document.querySelectorAll('figure button')) {
+      button.onclick = () => {
+        const source = button.querySelector('img');
+        photo.src = source.src;
+        photo.alt = source.alt;
+        pane.style.setProperty('--natural', source.getAttribute('width')+'px');
+        document.querySelector('#viewtitle').textContent = button.dataset.title;
+        viewer.showModal();
+        resizePhoto(false);
+      };
+    }
+    scale.onclick = () => {resizePhoto(!pane.classList.contains('full'));pane.focus()};
+    document.querySelector('#dismiss').onclick = () => viewer.close();
+    viewer.onclick = event => {if(event.target === viewer) viewer.close()};
+  </script>
+</body>
+</html>
